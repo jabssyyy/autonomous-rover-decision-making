@@ -58,6 +58,8 @@ var _confirm_elapsed := 0.0
 func _ready() -> void:
 	_parse_args()
 	cfg = SimConfig.load_shared(args.get("config", ""))
+	if bool(cfg.get("judge_demo", false)):
+		assigned = ["M01", "M02", "M03", "M04"]
 	time_compression = SimConfig.f(cfg, "time_compression")
 	capacity = SimConfig.f(cfg, "budget_capacity_wh")
 	budget = minf(SimConfig.f(cfg, "budget_start_wh"), capacity)

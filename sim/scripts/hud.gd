@@ -243,13 +243,13 @@ class MiniMap extends Control:
 		draw_colored_polygon(PackedVector2Array([_to_map(pos), _to_map(a), _to_map(b)]),
 			Color(1.0, 0.8, 0.35, 0.13))
 
-		for id in World.ANOMALY_POS.keys():
-			var p: Vector2 = World.ANOMALY_POS[id]
+		for id in world.anomaly_positions.keys():
+			var p: Vector2 = world.anomaly_positions[id]
 			var m := _to_map(p)
 			draw_circle(m, 4.0, Color(0.65, 0.55, 1.0, 0.95))
 			draw_string(ThemeDB.fallback_font, m + Vector2(7, 4), id, HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Color(0.72, 0.65, 1.0))
-		for id in World.MARKERS.keys():
-			var p: Vector2 = World.MARKERS[id]
+		for id in world.marker_positions.keys():
+			var p: Vector2 = world.marker_positions[id]
 			var m := _to_map(p)
 			draw_rect(Rect2(m - Vector2(3.5, 3.5), Vector2(7, 7)), Color(0.95, 0.93, 0.9, 0.95))
 			draw_string(ThemeDB.fallback_font, m + Vector2(7, 4), id, HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Color(0.9, 0.88, 0.85))

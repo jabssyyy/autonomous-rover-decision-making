@@ -63,6 +63,10 @@ const A07_SCREEN := Vector2(3.9, -13.1)
 # back 1.5x too far -- a silent, perfectly plausible-looking 50 % error.
 const PATTERN_FRACTION := 480.0 / 720.0
 
+var judge_demo := false
+var marker_positions: Dictionary = MARKERS.duplicate()
+var anomaly_positions: Dictionary = ANOMALY_POS.duplicate()
+
 var terrain: Terrain
 var marker_nodes := {}
 var anomaly_nodes := {}
@@ -74,6 +78,10 @@ const DUST := Color(1.0, 0.80, 0.63)
 
 func build(terrain_ref: Terrain, cfg: Dictionary, low_fx := false) -> void:
 	terrain = terrain_ref
+	judge_demo = bool(cfg.get("judge_demo", false))
+	if judge_demo:
+		marker_positions = {"M01": Vector2(0, -10), "M02": Vector2(1, -20), "M03": Vector2(0, -30), "M04": Vector2(1, -40)}
+		anomaly_positions = {"A07": Vector2(5, -17), "A11": Vector2(-5, -27), "A14": Vector2(5, -37)}
 	if low_fx:
 		pebble_count = 700
 	_rng.seed = SimConfig.i(cfg, "world_seed")
@@ -82,7 +90,7 @@ func build(terrain_ref: Terrain, cfg: Dictionary, low_fx := false) -> void:
 	_place_markers(SimConfig.f(cfg, "marker_side_m"))
 	_scatter_gravel()
 	print("World: %d boulders, %d pebbles, %d markers, %d anomalies"
-		% [rock_count, pebble_count, MARKERS.size(), ANOMALY.size()])
+		% [rock_count, pebble_count, marker_positions.size(), ANOMALY.size()])
 
 # ------------------------------------------------------------------ rock field
 func _scatter_common() -> void:
@@ -94,15 +102,18 @@ func _scatter_common() -> void:
 	for k in 46:
 		_try_place(Vector2(_rng.randf_range(-75.0, 75.0), _rng.randf_range(-75.0, 75.0)))
 	# The occluder. A big instance of a COMMON type, so the screen introduces nothing novel.
-	_spawn_rock(COMMON[2], A07_SCREEN, 2.7, "A07Screen")
+	if not judge_demo:
+		_spawn_rock(COMMON[2], A07_SCREEN, 2.7, "A07Screen")
 
 func _try_place(p: Vector2) -> void:
+	if judge_demo and p.y < 4.0 and p.y > -48.0 and absf(p.x) < 4.0:
+		return  # a clear physical corridor; roadside rocks remain visible
 	if p.length() < 9.0:                      # keep the spawn pad clear
 		return
-	for c in MARKERS.values():
+	for c in marker_positions.values():
 		if p.distance_to(c) < 4.0:
 			return
-	for a in ANOMALY_POS.values():
+	for a in anomaly_positions.values():
 		if p.distance_to(a) < 7.0:            # anomalies must read as isolated
 			return
 	if p.distance_to(A07_SCREEN) < 5.0:
@@ -113,7 +124,7 @@ func _try_place(p: Vector2) -> void:
 func _place_anomalies() -> void:
 	for id in ANOMALY.keys():
 		var a: Dictionary = ANOMALY[id]
-		anomaly_nodes[id] = _spawn_rock(a, ANOMALY_POS[id], float(a["size"]), id)
+		anomaly_nodes[id] = _spawn_rock(a, anomaly_positions[id], float(a["size"]), id)
 
 ## `size_m` is the rock's longest axis in METRES; the type's `base` does the conversion.
 func _spawn_rock(type_def: Dictionary, p: Vector2, size_m: float, node_name: String) -> Node3D:
@@ -253,8 +264,8 @@ func _pebble_material() -> StandardMaterial3D:
 ## lighting is not allowed to touch the black/white cells.
 func _place_markers(width_m: float) -> void:
 	var quad_m := width_m / PATTERN_FRACTION
-	for id in MARKERS.keys():
-		var p: Vector2 = MARKERS[id]
+	for id in marker_positions.keys():
+		var p: Vector2 = marker_positions[id]
 		var holder := Node3D.new()
 		holder.name = id
 		holder.position = Vector3(p.x, terrain.ground_y(p.x, p.y), p.y)
@@ -320,8 +331,8 @@ func _marker_material(id: String) -> StandardMaterial3D:
 
 ## Ground truth for marker confirmation. SIM's call, not BRAIN's (sim.md S9).
 func marker_within(pos: Vector3, range_m: float) -> String:
-	for id in MARKERS.keys():
-		var p: Vector2 = MARKERS[id]
+	for id in marker_positions.keys():
+		var p: Vector2 = marker_positions[id]
 		if Vector2(pos.x, pos.z).distance_to(p) <= range_m:
 			return id
 	return ""

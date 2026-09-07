@@ -1,5 +1,9 @@
 # Progress and restart guide
 
+Latest judge profile: four forward markers, roadside unusual rocks, learned
+perception and a three-second display delay. See [judge launch](judges-demo.md).
+Godot import passed; full new-route completion remains to be observed.
+
 Updated 2026-09-07. Owner: Jabin.
 
 **Current: Dev's PANEL merged and connected to the existing live BRAIN.**
