@@ -1,5 +1,9 @@
 # Progress and restart guide
 
+Judge loop enabled: ordered M01-M04, five-second completion display, then a fresh
+recorded episode. See [loop behavior](judges-demo.md). Startup and policy tests
+are checked; do not claim a full live loop until all four are observed.
+
 Latest judge profile: four forward markers, roadside unusual rocks, learned
 perception and a three-second display delay. See [judge launch](judges-demo.md).
 Godot import passed; full new-route completion remains to be observed.

@@ -58,6 +58,7 @@ def decide(res, st, cfg, pol):
     st.gamma = clamp_gamma(st.gamma)
     assigned = st.assigned_override if st.assigned_override is not None else hdr['mission']['assigned_markers']
     todo = [m for m in assigned if m not in hdr['mission']['confirmed_markers']]
+    active_markers = todo[:1] if pol.get('ordered_markers', False) else todo
     extras = {'protect_embedding': None}
     notes, st.notes = st.notes, []
     def visited(xy):
@@ -77,7 +78,7 @@ def decide(res, st, cfg, pol):
             continue
         if not 0 <= d.est_range_m <= pol['max_target_range_m']:
             continue
-        if d.kind == 'marker' and d.label not in todo:
+        if d.kind == 'marker' and d.label not in active_markers:
             continue
         xy = world_xy(pose, d.bearing_deg, d.est_range_m)
         if d.kind != 'marker' and (d.id in st.investigated or visited(xy)):
@@ -117,7 +118,7 @@ def decide(res, st, cfg, pol):
     candidates = []
     for item in items.values():
         mission = item['kind'] == 'marker'
-        if mission and item['label'] not in todo:
+        if mission and item['label'] not in active_markers:
             continue
         distance, bearing = rel_from(pose, *item['xy'])
         if distance > pol['max_target_range_m']:

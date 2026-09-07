@@ -23,6 +23,7 @@ perception:
   thumb_w: 320
   max_crops: 3
 policy:
+  ordered_markers: true
   k_curiosity: 10.0
   assumed_marker_range_m: 70.0
   investigate_range_m: 4.0

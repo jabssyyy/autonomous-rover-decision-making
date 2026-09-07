@@ -1,5 +1,15 @@
 # Four-marker judge demo
 
+Loop mode: run `.venv/Scripts/python.exe brain/loop_judges.py` after stopping an
+older session. The judge profile now selects mission markers in M01-M04 order;
+optional rock investigations remain policy decisions. Once all four confirmations
+are recorded, the supervisor waits five seconds for PANEL, then starts a fresh
+episode at M01 with initial pose, full demo energy and fresh BRAIN memory. This
+is an explicit presentation reset, not physical recharging or a return journey.
+PANEL reloads on the fresh episode clock. Close Godot to end the loop.
+Each episode has its own recording. Order and completion-trigger checks passed;
+the first live looping route still needs end-to-end observation.
+
 Opt-in profiles: `brain/demo/judges.yaml` and `judges-brain.yaml`.
 Four assigned markers M01-M04 run down a clear 40-metre corridor, with three
 unusual roadside rocks. The default scene remains unchanged. BRAIN receives

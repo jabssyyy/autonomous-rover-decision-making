@@ -138,6 +138,8 @@ function onText(raw) {
 
 function onTelemetry(t) {
   if (!t.audit || !t.pose) { logEvent('bad', 'telemetry missing audit/pose'); return; }
+  // A fresh demo mission restarts BRAIN's clock and all episode state.
+  if (S.last && t.generated_at < S.last.generated_at) { location.reload(); return; }
 
   S.packets++;
   S.last = t;
