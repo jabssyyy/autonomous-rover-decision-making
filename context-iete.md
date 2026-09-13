@@ -73,7 +73,6 @@ Two halves, both named: **(1) identification** (formations, objects, markers) an
 - **NotebookLM** as research base (16-source pack, §5). Research phase **complete and verified.**
 - **Design first, fit to template second.**
 - **Labour split (v7):** **Jabin = BRAIN** (perception, novelty, policy, audit log). **Dev = SIM + PANEL** (Godot world, rover controller, camera render, scientist UI). **Anton = pitch.** Both builders develop against stubs from `interface-contract.md` section 10 so neither blocks the other.
-- **Build tooling:** Antigravity IDE.
 - **Mission (locked):** two-tier. **Primary** — reach and confirm assigned mission markers (artificial tags placed in advance; proves an assigned task completed autonomously). **Bonus** — notice unusual rocks/formations and decide whether to investigate; logged and downlinked for Earth to revisit.
 - **Decision engine (locked, corrected in v6 — see `novelty.md`):** two value streams plus an adaptive action policy.
   - `mission_value = class_priority × confidence` (markers as the assigned task)
